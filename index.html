@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Evento Canônico</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #0d0d0d;
+        color: #fff;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 2.5rem;
+        color: #ffcc00;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+    #timer {
+        font-size: 3rem;
+        margin-top: 20px;
+        letter-spacing: 3px;
+    }
+</style>
+</head>
+<body>
+
+<h1>EVENTO CANÔNICO</h1>
+<p>O vídeo será liberado no horário programado</p>
+
+<div id="timer">--:--:--</div>
+
+<script>
+// HORÁRIO EXATO DA LIBERAÇÃO
+// 19:10 - 09/12/2025 (fuso padrão local)
+const targetDate = new Date("2025-12-09T19:10:00");
+
+// LINK DO VÍDEO
+const youtubeURL = "https://www.youtube.com/watch?v=l5tCMrMyrXU&t=293s&pp=ygUQZ2FuZWx5IG1vdGl2YWNhbw%3D%3D";
+
+function updateTimer() {
+    const now = new Date();
+
+    // Se já passou do horário → abre direto
+    if (now >= targetDate) {
+        window.location.href = youtubeURL;
+        return;
+    }
+
+    const diff = targetDate - now;
+
+    const hours = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    const minutes = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const seconds = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+
+    document.getElementById("timer").textContent = `${hours}:${minutes}:${seconds}`;
+}
+
+setInterval(updateTimer, 500);
+updateTimer();
+</script>
+
+</body>
+</html>
